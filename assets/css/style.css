@@ -924,12 +924,12 @@ section {
 /* Opposing Kinetic Orbital Rings */
 .orbital-svg {
   position: absolute;
-  inset: -14%;
-  width: 128%;
-  height: 128%;
+  inset: -18%;
+  width: 136%;
+  height: 136%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.92;
+  opacity: 1;
 }
 
 .orbit-spin-cw {
