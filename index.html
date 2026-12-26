@@ -1,801 +1,923 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md Sami Islam | Full-Stack Web & Mobile Developer</title>
-    <meta name="description" content="Professional portfolio of Md Sami Islam - Full-Stack Web & Mobile Developer specializing in React, Node.js, Kotlin, and AI integration.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- FontAwesome for Premium Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom Separated Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Sami Islam — Rust, Android &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Portfolio of Md Sami Islam — software engineer from Chittagong, Bangladesh building local-first Rust apps, privacy-first Android tools, and high-performance web suites including Local Flow, Diba, ALL-IN-ONE-v1, and VaultKey.">
+  <meta name="author" content="Md Sami Islam">
+  <meta name="theme-color" content="#09090c">
 
-    <!-- Ambient Background Blobs -->
-    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden opacity-10 dark:opacity-40 transition-opacity duration-300">
-        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-indigo-600 rounded-full filter blur-[120px] animate-pulse-slow"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-600 rounded-full filter blur-[120px] animate-pulse-slow"></div>
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Md Sami Islam — Rust, Android &amp; Full-Stack Engineer">
+  <meta property="og:description" content="Local-first Rust software, zero-knowledge security tools, Android apps, and 500+ browser utilities built by Md Sami Islam.">
+  <meta property="og:url" content="https://sami12901.github.io/MY-portfolio/">
+  <meta property="og:image" content="https://sami12901.github.io/MY-portfolio/assets/img/projects/local-flow.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Md Sami Islam — Systems &amp; Full-Stack Portfolio">
+  <meta name="twitter:description" content="Creator of Local Flow, Diba: Porn Blocker, ALL-IN-ONE-v1, VaultKey, Rust EXEL, and CutPro.">
+
+  <!-- Crisp Vector Favicon (fixes favicon.ico 404) -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+
+  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Zero-FOUC Theme Boot Script (Defaults to Dark Obsidian) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sami-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Procedural Film-Grain Texture & Subtle Ambient Depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-aura" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Ambient Cursor (Desktop Fine Pointer Only) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Cinematic Skippable Preloader (000 -> 100) -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader-top">
+      <span>Md Sami Islam</span>
+      <span>Portfolio &rsquo;26</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-counter" id="preloader-counter">000</div>
+      <div class="preloader-word" id="preloader-word">Local-First Systems</div>
+      <div class="preloader-track"><div class="preloader-bar" id="preloader-bar"></div></div>
+    </div>
+    <div class="preloader-bottom">
+      <span>Chittagong, BD</span>
+      <span>Click anywhere to skip</span>
+    </div>
+  </div>
+
+  <!-- Fixed Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a href="#home" class="brand" aria-label="Md Sami Islam home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sami Islam</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#featured" class="nav-link" data-section="featured">Work</a>
+        <a href="#archive" class="nav-link" data-section="archive">Archive</a>
+        <a href="#skills" class="nav-link" data-section="skills">Stack</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta magnetic">
+          <span>Let&rsquo;s Talk</span>
+          <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="display:none">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-panel" aria-label="Mobile navigation">
+      <a href="#home" class="mobile-drawer-link">Home <span>00</span></a>
+      <a href="#about" class="mobile-drawer-link">About <span>01</span></a>
+      <a href="#featured" class="mobile-drawer-link">Featured Work <span>02</span></a>
+      <a href="#archive" class="mobile-drawer-link">Full Archive <span>03</span></a>
+      <a href="#skills" class="mobile-drawer-link">Tech Stack <span>04</span></a>
+      <a href="#contact" class="mobile-drawer-link">Contact <span>05</span></a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ================================================================
+         00 // HERO WITH KINETIC STUDIO PORTRAIT MOTION STAGE
+         ================================================================ -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-meta-bar reveal">
+          <span class="hero-meta-item">
+            <span class="live-dot" aria-hidden="true"></span>
+            Available for projects &amp; collaborations
+          </span>
+          <span class="hero-meta-item">
+            Chittagong, BD &middot; <span id="hero-clock">--:-- --</span>
+          </span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title reveal reveal-delay-1">
+              Engineering fast, <span class="serif-italic">private</span><br>
+              software that lasts.
+            </h1>
+
+            <div class="hero-role-row reveal reveal-delay-2" aria-live="polite">
+              <span class="hero-role-prefix">&gt;</span>
+              <span id="role-text">Rust &amp; Tauri Systems Engineer</span><span class="type-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-desc reveal reveal-delay-2">
+              I&rsquo;m <strong>Md Sami Islam</strong> &mdash; a self-driven developer building offline-first Rust desktop tools, zero-knowledge security suites, native Android apps, and high-speed browser utilities used without accounts, ads, or cloud tracking.
+            </p>
+
+            <div class="hero-cta-row reveal reveal-delay-3">
+              <a href="#featured" class="btn btn-primary magnetic">
+                <span>Explore Selected Work</span>
+                <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+              <a href="https://github.com/Sami12901" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span>GitHub Profile</span>
+              </a>
+            </div>
+
+            <div class="hero-metrics reveal reveal-delay-3">
+              <div>
+                <span class="metric-value">13+</span>
+                <span class="metric-label">Shipped Open-Source Projects</span>
+              </div>
+              <div>
+                <span class="metric-value">504</span>
+                <span class="metric-label">Live Client-Side Web Tools</span>
+              </div>
+              <div>
+                <span class="metric-value">100%</span>
+                <span class="metric-label">Privacy-First Architecture</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kinetic 3D Studio Portrait Stage -->
+          <div class="hero-visual reveal reveal-delay-2">
+            <div class="portrait-stage" id="portrait-stage">
+              <!-- Opposing Orbital Vector Rings -->
+              <svg class="orbital-svg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+                <g class="orbit-spin-cw">
+                  <circle cx="250" cy="250" r="222" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 10"/>
+                  <circle cx="472" cy="250" r="3.5" fill="#5eead4"/>
+                </g>
+                <g class="orbit-spin-ccw">
+                  <circle cx="250" cy="250" r="196" stroke="#5eead4" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="28 18 6 18"/>
+                  <circle cx="54" cy="250" r="2.5" fill="#f4f3ef" fill-opacity="0.7"/>
+                </g>
+              </svg>
+
+              <div class="portrait-float-tag">
+                <small>Now Building</small>
+                <strong>Local Flow v0.3.0</strong>
+              </div>
+
+              <div class="portrait-frame">
+                <img
+                  src="assets/img/profile-cutout.png"
+                  alt="Md Sami Islam — Software Engineer"
+                  class="portrait-img"
+                  width="620"
+                  height="740"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+                <div class="portrait-vignette" aria-hidden="true"></div>
+                <div class="portrait-caption">
+                  <span>Md Sami Islam</span>
+                  <span>22.3569&deg; N, 91.7832&deg; E</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Dual-Track Stack Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Rust</span>
+          <span class="marquee-item">Tauri v2</span>
+          <span class="marquee-item">Leptos WASM</span>
+          <span class="marquee-item">Kotlin</span>
+          <span class="marquee-item">Jetpack Compose</span>
+          <span class="marquee-item">TypeScript</span>
+          <span class="marquee-item">React 19</span>
+          <span class="marquee-item">Node.js</span>
+          <span class="marquee-item">SQLite &amp; SQLCipher</span>
+          <span class="marquee-item">Whisper Local AI</span>
+          <span class="marquee-item">FFmpeg.wasm</span>
+          <span class="marquee-item">Manifest V3</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item">Rust</span>
+          <span class="marquee-item">Tauri v2</span>
+          <span class="marquee-item">Leptos WASM</span>
+          <span class="marquee-item">Kotlin</span>
+          <span class="marquee-item">Jetpack Compose</span>
+          <span class="marquee-item">TypeScript</span>
+          <span class="marquee-item">React 19</span>
+          <span class="marquee-item">Node.js</span>
+          <span class="marquee-item">SQLite &amp; SQLCipher</span>
+          <span class="marquee-item">Whisper Local AI</span>
+          <span class="marquee-item">FFmpeg.wasm</span>
+          <span class="marquee-item">Manifest V3</span>
+        </div>
+      </div>
     </div>
 
-    <!-- Header / Navbar -->
-    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="main-header">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <nav class="glassmorphism rounded-2xl px-6 py-3 flex items-center justify-between transition-all duration-300 border border-slate-200/50 dark:border-slate-900/50 shadow-sm shadow-slate-100/50 dark:shadow-none">
-                <a href="#home" class="flex items-center space-x-2 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-                        S
-                    </div>
-                    <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent dark:from-white dark:to-slate-300 transition-all">
-                        Sami <span class="text-indigo-600 dark:text-indigo-500">Islam</span>
-                    </span>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
-                    <a href="#about" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
-                    <a href="#skills" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
-                    <a href="#projects" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
-                    <a href="#contact" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
-                </div>
-
-                <!-- Theme Toggle & CTA -->
-                <div class="flex items-center space-x-4">
-                    <!-- Theme Toggle Switcher Button -->
-                    <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all focus:outline-none" aria-label="Toggle Theme">
-                        <i class="fa-solid fa-moon dark:inline-block hidden"></i>
-                        <i class="fa-solid fa-sun dark:hidden inline-block"></i>
-                    </button>
-
-                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/10 hover:shadow-indigo-600/20 active:scale-95 transition-all">
-                        Hire Me
-                    </a>
-
-                    <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
-                    </button>
-                </div>
-            </nav>
+    <!-- ================================================================
+         01 // ABOUT & INTERACTIVE DEVELOPER CONSOLE
+         ================================================================ -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">01 / About</div>
+            <h2 class="section-title">Built for <span class="serif-italic">speed,</span><br>privacy &amp; craft.</h2>
+          </div>
+          <p class="section-sub">
+            Rapid self-learner focused on local-first engineering &mdash; shipping reliable desktop, mobile, and browser software without unnecessary servers or bloat.
+          </p>
         </div>
 
-        <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 transition-all duration-300">
-            <div class="glassmorphism rounded-2xl px-4 py-3 flex flex-col space-y-3 shadow-lg">
-                <a href="#home" class="mobile-link text-sm font-medium px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">Home</a>
-                <a href="#about" class="mobile-link text-sm font-medium px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">About</a>
-                <a href="#skills" class="mobile-link text-sm font-medium px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">Skills</a>
-                <a href="#projects" class="mobile-link text-sm font-medium px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">Projects</a>
-                <a href="#contact" class="mobile-link text-sm font-medium px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">Contact</a>
-                <a href="#contact" class="sm:hidden block text-center py-2.5 text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 transition-all">
-                    Hire Me
-                </a>
+        <div class="about-grid">
+          <div class="surface-card about-panel reveal spotlight-card">
+            <div style="display:flex;flex-direction:column;gap:1.15rem">
+              <p class="about-lead">
+                I turn complex, cloud-dependent tools into fast, offline-first software that users truly own.
+              </p>
+              <p class="about-body">
+                From a 100% Rust voice-dictation engine with offline Bengali&nbsp;&harr;&nbsp;English translation (<strong>Local Flow</strong>), to a zero-knowledge password vault (<strong>VaultKey</strong>), a tamper-resistant Rust Android blocker (<strong>Diba</strong>), and a 504-tool browser suite (<strong>ALL-IN-ONE-v1</strong>) &mdash; I obsess over performance, clean architecture, and zero-telemetry design.
+              </p>
+              <div class="about-tags">
+                <span class="chip chip-accent">Local-First Systems</span>
+                <span class="chip">Rapid Self-Learner</span>
+                <span class="chip">Zero-Knowledge Security</span>
+                <span class="chip">Cross-Platform Engineering</span>
+                <span class="chip">Independent Research</span>
+              </div>
             </div>
+
+            <div class="location-row">
+              <span>Location: <strong>Chittagong, Bangladesh</strong></span>
+              <span>Local Time: <strong id="local-clock">Loading...</strong></span>
+            </div>
+          </div>
+
+          <!-- Interactive Terminal Console -->
+          <div class="surface-card terminal-card reveal reveal-delay-1 spotlight-card">
+            <div class="terminal-head">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">sami-console.sh</span>
+              <span style="width:36px" aria-hidden="true"></span>
+            </div>
+
+            <div class="terminal-body" id="terminal-body" aria-live="polite">
+              <div class="term-cmd">$ sami --status</div>
+              <div class="term-out">Welcome! Run a quick command or type <code>help</code> below.</div>
+              <div class="term-out">Focus: Local Flow v0.3.0 (Rust + Tauri v2 + Whisper AI)</div>
+              <div class="term-out">Live Suite: ALL-IN-ONE-v1 (504 / 504 tools active, PWA v77)</div>
+            </div>
+
+            <form class="term-form" id="term-form" autocomplete="off">
+              <label for="term-input" class="term-prompt">$</label>
+              <input id="term-input" class="term-input" type="text" placeholder="type help, about, projects, skills, clear..." aria-label="Terminal command input">
+            </form>
+
+            <div class="term-chips">
+              <button type="button" class="term-btn" data-cmd="about">about</button>
+              <button type="button" class="term-btn" data-cmd="projects">projects</button>
+              <button type="button" class="term-btn" data-cmd="focus">focus</button>
+              <button type="button" class="term-btn" data-cmd="skills">skills</button>
+              <button type="button" class="term-btn" data-cmd="contact">contact</button>
+              <button type="button" class="term-btn" data-cmd="clear">clear</button>
+            </div>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 space-y-36">
+    <!-- ================================================================
+         02 // FEATURED PROJECTS (BESPOKE VISUAL COVERS + OFFICIAL LINKS)
+         ================================================================ -->
+    <section id="featured" class="section-block">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">02 / Featured Work</div>
+            <h2 class="section-title">Flagship <span class="serif-italic">projects.</span></h2>
+          </div>
 
-        <!-- Hero Section -->
-        <section id="home" class="min-h-[85vh] flex flex-col justify-center py-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Text Content (7 Cols) -->
-                <div class="lg:col-span-7 space-y-8 text-left order-2 lg:order-1">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-indigo-600/20 bg-indigo-500/10 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold text-xs tracking-wide uppercase">
-                        <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-ping"></span>
-                        <span>Available for projects</span>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
-                            Hi, I'm <br class="sm:hidden">
-                            <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-500 bg-clip-text text-transparent font-black">
-                                Md Sami Islam
-                            </span>
-                        </h1>
-                        <!-- Typing Text Element -->
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-300 min-h-[40px] flex items-center">
-                            <span id="typing-text" class="cursor-blink text-indigo-600 dark:text-indigo-400"></span>
-                        </h2>
-                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-                            A highly motivated, punctual, and tech-driven developer with strong problem-solving abilities and a dedicated work ethic. Passionate about building modern web applications and exploring cutting-edge AI technologies.
-                        </p>
-                    </div>
-
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#projects" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all group border border-indigo-600/10 shadow-lg shadow-indigo-600/15">
-                            <span>View My Work</span>
-                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-white transition-all">
-                            <i class="fa-regular fa-envelope mr-2"></i>
-                            <span>Contact Me</span>
-                        </a>
-                    </div>
-
-                    <!-- Micro stats -->
-                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200 dark:border-slate-900">
-                        <div>
-                            <span class="block text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">100%</span>
-                            <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Self-Driven</span>
-                        </div>
-                        <div>
-                            <span class="block text-2xl sm:text-3xl font-black text-purple-600 dark:text-purple-400">Rapid</span>
-                            <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Self-Learner</span>
-                        </div>
-                        <div>
-                            <span class="block text-2xl sm:text-3xl font-black text-pink-600 dark:text-pink-400">Modern</span>
-                            <span class="text-xs text-slate-500 uppercase tracking-wider font-bold">Tech Stack</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Profile Image Frame (5 Cols) -->
-                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
-                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
-                        <!-- Background Glow Rings -->
-                        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-3xl blur-2xl opacity-20 dark:opacity-40 group-hover:opacity-40 dark:group-hover:opacity-60 transition-opacity duration-500"></div>
-                        <div class="absolute -inset-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 rounded-[2rem] opacity-15 dark:opacity-20 group-hover:opacity-30 dark:group-hover:opacity-40 blur-sm transition-all duration-500"></div>
-                        
-                        <!-- Image Container -->
-                        <div class="absolute inset-2 bg-white dark:bg-slate-900 rounded-[1.8rem] overflow-hidden border border-slate-200 dark:border-slate-800 flex items-center justify-center shadow-lg dark:shadow-none">
-                            <img src="assets/img/profile.jpg" alt="Md Sami Islam" class="w-full h-full object-cover object-top scale-100 group-hover:scale-105 transition-transform duration-500 ease-out">
-                        </div>
-
-                        <!-- Floating Badges -->
-                        <div class="absolute bottom-6 -left-6 bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-2xl flex items-center space-x-3 shadow-xl dark:shadow-2xl animate-float">
-                            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                <i class="fa-solid fa-code text-sm"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-none mb-0.5">Specialty</span>
-                                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200">Full-Stack Code</span>
-                            </div>
-                        </div>
-
-                        <div class="absolute top-8 -right-6 bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-2xl flex items-center space-x-3 shadow-xl dark:shadow-2xl animate-float-delayed">
-                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                                <i class="fa-solid fa-mobile-screen-button text-sm"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-none mb-0.5">Mobile</span>
-                                <span class="block text-xs font-bold text-slate-800 dark:text-slate-200">Android Dev</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Me Section -->
-        <section id="about" class="scroll-mt-24">
-            <div class="space-y-12">
-                <div class="text-center max-w-3xl mx-auto space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">About Me</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Rapid Learning & Adaptation</h3>
-                    <p class="text-slate-500 dark:text-slate-400">
-                        Get to know my driving force, values, and career focus.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <!-- Bento Card 1: Key Strength (7 Cols) -->
-                    <div class="lg:col-span-7 glassmorphism bento-card rounded-3xl p-8 flex flex-col justify-between space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <h4 class="text-2xl font-bold text-slate-900 dark:text-white">Rapid Self-Learning & Adaptation</h4>
-                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
-                                I pride myself on an extraordinary ability to master new technologies, tools, and methodologies in exceptionally short periods. As the technological landscape evolves, I actively adapt to cutting-edge changes, constantly refining my skill set to deliver optimized, scalable solutions.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">Quick Adaptability</span>
-                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-300">Independent Research</span>
-                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">Continuous Growth</span>
-                        </div>
-                    </div>
-
-                    <!-- Bento Card 2: Location & Address (5 Cols) -->
-                    <div class="lg:col-span-5 glassmorphism bento-card rounded-3xl p-8 flex flex-col justify-between space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-map-location-dot"></i>
-                            </div>
-                            <h4 class="text-2xl font-bold text-slate-900 dark:text-white">My Location</h4>
-                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
-                                Based in the beautiful port city of **Chittagong, Bangladesh**. Ready to collaborate remotely with teams worldwide or on-site locally.
-                            </p>
-                        </div>
-                        <div class="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 relative h-36 bg-slate-100 dark:bg-slate-950/40 flex items-center justify-center shadow-inner">
-                            <!-- Visual Graphic for Map -->
-                            <div class="absolute inset-0 opacity-30 dark:opacity-20 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                            <div class="relative text-center">
-                                <i class="fa-solid fa-location-dot text-indigo-600 dark:text-indigo-500 text-3xl animate-bounce"></i>
-                                <span class="block text-xs font-bold text-slate-800 dark:text-slate-300 mt-2">Chittagong, Bangladesh</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Unique Interactive Developer Dashboard Section -->
-        <section class="scroll-mt-24">
-            <div class="space-y-12">
-                <div class="text-center max-w-3xl mx-auto space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Playground</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Interactive Developer Dashboard</h3>
-                    <p class="text-slate-500 dark:text-slate-400">
-                        Query the developer database live, check developer stats, or compile Kotlin structures interactively!
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
-                    <!-- Widget 1: Console Terminal -->
-                    <div class="lg:col-span-4 glassmorphism bento-card rounded-3xl p-6 flex flex-col justify-between border border-slate-200/60 dark:border-slate-800/60 h-[300px] shadow-sm">
-                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/60 pb-3">
-                            <div class="flex space-x-2">
-                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
-                            </div>
-                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">sami-terminal.sh</span>
-                        </div>
-                        <div class="flex-grow font-mono text-[11px] overflow-y-auto pt-3 space-y-2 text-indigo-650 dark:text-indigo-400 terminal-scroll" id="terminal-body">
-                            <div>$ cat welcome.txt</div>
-                            <div class="text-slate-600 dark:text-slate-400">Welcome to Sami's interactive console! Click a query below.</div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800/60">
-                            <button class="terminal-btn px-2 py-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-indigo-500 active:scale-95 transition-all" data-cmd="about">sami --about</button>
-                            <button class="terminal-btn px-2 py-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-indigo-500 active:scale-95 transition-all" data-cmd="skills">sami --skills</button>
-                            <button class="terminal-btn px-2 py-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-indigo-500 active:scale-95 transition-all" data-cmd="focus">sami --focus</button>
-                            <button class="terminal-btn px-2 py-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-bold text-slate-700 dark:text-slate-300 hover:border-indigo-500 active:scale-95 transition-all" data-cmd="clear">clear</button>
-                        </div>
-                    </div>
-
-                    <!-- Widget 2: Live Status & clock -->
-                    <div class="lg:col-span-4 glassmorphism bento-card rounded-3xl p-6 flex flex-col justify-between border border-slate-200/60 dark:border-slate-800/60 h-[300px] shadow-sm">
-                        <div class="flex items-center space-x-2">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg shadow-sm">
-                                <i class="fa-solid fa-gamepad text-sm"></i>
-                            </div>
-                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Developer Status</h4>
-                        </div>
-                        
-                        <div class="space-y-4 py-2">
-                            <div class="flex justify-between items-center text-xs">
-                                <span class="font-semibold text-slate-500 dark:text-slate-400">Current Focus</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-100 dark:border-indigo-900/30">ALL-IN-ONE-v1 (10% tools complete)</span>
-                            </div>
-                            <div class="flex justify-between items-center text-xs">
-                                <span class="font-semibold text-slate-500 dark:text-slate-400">Coffee Fuel Status</span>
-                                <span class="font-bold text-slate-700 dark:text-slate-200">100% (Fuel Charged)</span>
-                            </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-900 h-2 rounded-full overflow-hidden shadow-inner">
-                                <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full w-[95%] animate-pulse"></div>
-                            </div>
-                            <div class="flex justify-between items-center text-xs">
-                                <span class="font-semibold text-slate-500 dark:text-slate-400">Local Time (Chittagong)</span>
-                                <span id="local-clock" class="font-bold text-slate-750 dark:text-slate-200 font-mono">Loading clock...</span>
-                            </div>
-                        </div>
-                        
-                        <div class="text-[10px] text-slate-500 dark:text-slate-500 italic text-center border-t border-slate-200 dark:border-slate-800 pt-3">
-                            "Converting caffeine into scalable multi-module architectures."
-                        </div>
-                    </div>
-
-                    <!-- Widget 3: Mock Compiler Code -->
-                    <div class="lg:col-span-4 glassmorphism bento-card rounded-3xl p-6 flex flex-col justify-between border border-slate-200/60 dark:border-slate-800/60 h-[300px] shadow-sm">
-                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/60 pb-2">
-                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">OmniCoreModule.kt</span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
-                        </div>
-                        <div class="flex-grow font-mono text-[10px] pt-3 overflow-y-auto leading-relaxed text-slate-500 dark:text-slate-400">
-                            <div><span class="text-pink-600 dark:text-pink-400 font-semibold">package</span> com.sami.omnicore</div>
-                            <div class="mt-1"><span class="text-blue-600 dark:text-blue-400 font-semibold">import</span> kotlin.properties</div>
-                            <div class="mt-2"><span class="text-purple-650 dark:text-purple-400 font-semibold">class</span> <span class="text-yellow-600 dark:text-yellow-400 font-bold">OmniCoreEcosystem</span> {</div>
-                            <div class="pl-4"><span class="text-purple-655 dark:text-purple-400 font-semibold">fun</span> <span class="text-blue-600 dark:text-blue-400">initialize</span>() {</div>
-                            <div class="pl-8 text-green-600 dark:text-green-500">// Local-first multi-module SDK</div>
-                            <div class="pl-8"><span class="text-blue-600 dark:text-blue-400">val</span> status = <span class="text-pink-600 dark:text-pink-400">true</span></div>
-                            <div class="pl-8">print(<span class="text-orange-600 dark:text-orange-400">"OmniCore Engine Active"</span>)</div>
-                            <div class="pl-4">}</div>
-                            <div>}</div>
-                        </div>
-                        <div class="text-[10px] text-slate-450 dark:text-slate-500 text-center border-t border-slate-200 dark:border-slate-800 pt-3 flex justify-between items-center">
-                            <span>Language: Kotlin</span>
-                            <span class="text-indigo-600 dark:text-indigo-400 font-bold"><i class="fa-solid fa-check-double mr-1 text-xs"></i>Verified</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tech Stack & Skills Section -->
-        <section id="skills" class="scroll-mt-24">
-            <div class="space-y-12">
-                <div class="text-center max-w-3xl mx-auto space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Skills</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Professional Tech Stack</h3>
-                    <p class="text-slate-500 dark:text-slate-400">
-                        Categorized technologies and capabilities I leverage to build state-of-the-art products.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Column 1: Frontend -->
-                    <div class="glassmorphism bento-card rounded-3xl p-6 space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-450 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-laptop-code text-sm"></i>
-                            </div>
-                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Frontend</h4>
-                        </div>
-                        <div class="space-y-4">
-                            <!-- Skill Widget -->
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">React</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">90%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[90%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">Tailwind CSS</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">95%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[95%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">HTML5 / CSS3</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">95%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[95%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">JavaScript</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">88%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[88%]"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 2: Backend & Database -->
-                    <div class="glassmorphism bento-card rounded-3xl p-6 space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-server text-sm"></i>
-                            </div>
-                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Backend</h4>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">Node.js</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">85%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[85%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">MongoDB Atlas</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">80%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[80%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">REST APIs</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">90%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[90%]"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 3: Mobile & AI -->
-                    <div class="glassmorphism bento-card rounded-3xl p-6 space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-robot text-sm"></i>
-                            </div>
-                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Mobile & AI</h4>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">Kotlin</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">85%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[85%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">Android Studio</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">88%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[88%]"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between items-center text-xs">
-                                    <span class="font-semibold text-slate-700 dark:text-slate-300">AI Integration</span>
-                                    <span class="text-indigo-600 dark:text-indigo-400 font-bold">75%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full w-[75%]"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Column 4: Professional Strengths -->
-                    <div class="glassmorphism bento-card rounded-3xl p-6 space-y-6 shadow-sm border border-slate-200/60 dark:border-slate-900/50">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-briefcase text-sm"></i>
-                            </div>
-                            <h4 class="font-bold text-lg text-slate-900 dark:text-white">Strengths</h4>
-                        </div>
-                        <ul class="space-y-3.5 text-sm">
-                            <li class="flex items-center space-x-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-650 dark:text-indigo-400 text-xs"></i>
-                                <span class="font-medium text-slate-700 dark:text-slate-300">Time Management</span>
-                            </li>
-                            <li class="flex items-center space-x-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-650 dark:text-indigo-400 text-xs"></i>
-                                <span class="font-medium text-slate-700 dark:text-slate-300">Problem Solving</span>
-                            </li>
-                            <li class="flex items-center space-x-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-650 dark:text-indigo-400 text-xs"></i>
-                                <span class="font-medium text-slate-700 dark:text-slate-300">Team Collaboration</span>
-                            </li>
-                            <li class="flex items-center space-x-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-650 dark:text-indigo-400 text-xs"></i>
-                                <span class="font-medium text-slate-700 dark:text-slate-300">Advanced Computer</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Showcase Section -->
-        <section id="projects" class="scroll-mt-24">
-            <div class="space-y-12">
-                <div class="text-center max-w-3xl mx-auto space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Portfolio</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Recent Projects</h3>
-                    <p class="text-slate-500 dark:text-slate-400">
-                        A curated showcase of applications built with multi-module frameworks and full-stack solutions.
-                    </p>
-                </div>
-
-                <!-- Professional Project Filter Tabs -->
-                <div class="flex justify-center items-center">
-                    <div class="inline-flex p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 shadow-sm shadow-slate-100/50 dark:shadow-none">
-                        <button class="filter-tab px-5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all" data-filter="all">
-                            All Projects
-                        </button>
-                        <button class="filter-tab px-5 py-2 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-all" data-filter="web">
-                            Web Apps
-                        </button>
-                        <button class="filter-tab px-5 py-2 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-all" data-filter="mobile">
-                            Mobile Apps
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative min-h-[400px]">
-                    <!-- Project 1 Card -->
-                    <div class="project-card glassmorphism rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 flex flex-col group h-full shadow-sm" data-categories="mobile">
-                        <!-- Project Graphic Placeholder -->
-                        <div class="relative h-64 bg-slate-100 dark:bg-slate-900 overflow-hidden flex items-center justify-center">
-                            <!-- Visual Pattern for Android -->
-                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-100/30 to-purple-200/30 dark:from-indigo-900/30 dark:to-purple-950/30 opacity-60 dark:opacity-40"></div>
-                            <div class="absolute inset-0 opacity-30 dark:opacity-15 bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:24px_24px]"></div>
-                            <!-- Floating Android & Phone Icon -->
-                            <div class="relative text-center scale-90 group-hover:scale-100 transition-transform duration-500">
-                                <div class="w-20 h-20 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl mx-auto shadow-xl dark:shadow-2xl mb-3 bg-white dark:bg-slate-900">
-                                    <i class="fa-solid fa-mobile-screen-button"></i>
-                                </div>
-                                <span class="block text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Android Eco</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-8 flex flex-col justify-between flex-grow space-y-6">
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">OmniCore</h4>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-bold text-indigo-600 dark:text-indigo-400">Android App</span>
-                                </div>
-                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                                    A local-first Android Super App Ecosystem built with Kotlin and clean multi-module architecture. Designed for modular scalability, rapid background workflows, high performance, and smooth animations.
-                                </p>
-                                <div class="flex flex-wrap gap-2 pt-2">
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Kotlin</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Android Studio</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Multi-Module</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">SQLite</span>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center space-x-4 pt-4">
-                                <a href="#" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-md shadow-indigo-600/10 hover:shadow-indigo-600/20 border border-indigo-600/10">
-                                    <i class="fa-solid fa-up-right-from-square mr-2 text-xs"></i>
-                                    <span>Live Demo</span>
-                                </a>
-                                <a href="https://github.com/Sami12901" target="_blank" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm dark:shadow-none">
-                                    <i class="fa-brands fa-github mr-2"></i>
-                                    <span>GitHub</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 Card -->
-                    <div class="project-card glassmorphism rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 flex flex-col group h-full shadow-sm" data-categories="web">
-                        <!-- Project Graphic Placeholder -->
-                        <div class="relative h-64 bg-slate-100 dark:bg-slate-900 overflow-hidden flex items-center justify-center">
-                            <!-- Visual Pattern for Web -->
-                            <div class="absolute inset-0 bg-gradient-to-br from-purple-100/30 to-pink-200/30 dark:from-purple-900/30 dark:to-pink-950/30 opacity-60 dark:opacity-40"></div>
-                            <div class="absolute inset-0 opacity-30 dark:opacity-15 bg-[radial-gradient(#a855f7_1px,transparent_1px)] [background-size:24px_24px]"></div>
-                            <!-- Floating Screen Icon -->
-                            <div class="relative text-center scale-90 group-hover:scale-100 transition-transform duration-500">
-                                <div class="w-20 h-20 rounded-3xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-4xl mx-auto shadow-xl dark:shadow-2xl mb-3 bg-white dark:bg-slate-900">
-                                    <i class="fa-solid fa-display"></i>
-                                </div>
-                                <span class="block text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Full-Stack Web</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-8 flex flex-col justify-between flex-grow space-y-6">
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">All-In-One Web App</h4>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-bold text-purple-600 dark:text-purple-400">Web App</span>
-                                </div>
-                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                                    An ultra-responsive, beautiful full-stack web application designed for comprehensive user management and rapid interactions. Employs robust REST APIs and database handling for ultimate user efficiency.
-                                </p>
-                                <div class="flex flex-wrap gap-2 pt-2">
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">React</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Tailwind CSS</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">Node.js</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">MongoDB</span>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center space-x-4 pt-4">
-                                <a href="https://sami12901.github.io/ALL-IN-ONE-v1/" target="_blank" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-md shadow-indigo-600/10 hover:shadow-indigo-600/20 border border-indigo-600/10">
-                                    <i class="fa-solid fa-up-right-from-square mr-2 text-xs"></i>
-                                    <span>Live Demo</span>
-                                </a>
-                                <a href="https://github.com/Sami12901" target="_blank" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm dark:shadow-none">
-                                    <i class="fa-brands fa-github mr-2"></i>
-                                    <span>GitHub</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 Card -->
-                    <div class="project-card glassmorphism rounded-3xl overflow-hidden border border-slate-200/60 dark:border-slate-800/60 flex flex-col group h-full shadow-sm" data-categories="web">
-                        <!-- Project Graphic Placeholder -->
-                        <div class="relative h-64 bg-slate-100 dark:bg-slate-900 overflow-hidden flex items-center justify-center">
-                            <!-- Visual Pattern for Web -->
-                            <div class="absolute inset-0 bg-gradient-to-br from-green-100/30 to-teal-200/30 dark:from-green-900/30 dark:to-teal-950/30 opacity-60 dark:opacity-40"></div>
-                            <div class="absolute inset-0 opacity-30 dark:opacity-15 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px]"></div>
-                            <!-- Floating Icon -->
-                            <div class="relative text-center scale-90 group-hover:scale-100 transition-transform duration-500">
-                                <div class="w-20 h-20 rounded-3xl bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 flex items-center justify-center text-4xl mx-auto shadow-xl dark:shadow-2xl mb-3 bg-white dark:bg-slate-900">
-                                    <i class="fa-solid fa-layer-group"></i>
-                                </div>
-                                <span class="block text-xs font-bold uppercase tracking-widest text-green-600 dark:text-green-400">All In One</span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-8 flex flex-col justify-between flex-grow space-y-6">
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">ALL-IN-ONE-v1</h4>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 text-xs font-bold text-green-600 dark:text-green-400">Toolkit</span>
-                                </div>
-                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                                    A comprehensive all-in-one web utility project featuring multiple tools and features packed into a single responsive interface.
-                                </p>
-                                <div class="flex flex-wrap gap-2 pt-2">
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">HTML5</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">CSS3</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300">JavaScript</span>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center space-x-4 pt-4">
-                                <a href="https://sami12901.github.io/ALL-IN-ONE-v1/" target="_blank" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-md shadow-indigo-600/10 hover:shadow-indigo-600/20 border border-indigo-600/10">
-                                    <i class="fa-solid fa-up-right-from-square mr-2 text-xs"></i>
-                                    <span>Live Demo</span>
-                                </a>
-                                <a href="https://github.com/Sami12901" target="_blank" class="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900/50 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm dark:shadow-none">
-                                    <i class="fa-brands fa-github mr-2"></i>
-                                    <span>GitHub</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="scroll-mt-24">
-            <div class="space-y-12">
-                <div class="text-center max-w-3xl mx-auto space-y-4">
-                    <h2 class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Contact</h2>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Let's Work Together</h3>
-                    <p class="text-slate-500 dark:text-slate-400">
-                        Have a question or a project proposal? Drop me a message, and I'll get back to you promptly.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Info Panel (5 Cols) -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <!-- Email Card -->
-                        <div class="glassmorphism p-6 rounded-3xl flex items-start space-x-4 border border-slate-200/60 dark:border-slate-800/80 shadow-sm">
-                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-650 dark:text-indigo-400 flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-regular fa-envelope"></i>
-                            </div>
-                            <div>
-                                <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Email Me</span>
-                                <a href="#" class="sec-email block text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-semibold mt-1 text-sm sm:text-base">
-                                    Loading secure email...
-                                </a>
-                            </div>
-                        </div>
-
-
-                        <!-- Location Card -->
-                        <div class="glassmorphism p-6 rounded-3xl flex items-start space-x-4 border border-slate-200/60 dark:border-slate-800/80 shadow-sm">
-                            <div class="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Address</span>
-                                <span class="block text-slate-800 dark:text-slate-200 font-semibold mt-1 text-sm sm:text-base">
-                                    Chittagong, Bangladesh
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form (7 Cols) -->
-                    <div class="lg:col-span-7 glassmorphism p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/80 space-y-6 shadow-sm">
-                        <h4 class="text-xl font-bold text-slate-900 dark:text-white">Send a Message</h4>
-                        <form class="space-y-4" id="contact-form">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="space-y-2">
-                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Name</label>
-                                    <input type="text" id="name" required class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:border-indigo-650 dark:focus:border-indigo-500 focus:outline-none transition-colors shadow-sm dark:shadow-none">
-                                </div>
-                                <div class="space-y-2">
-                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Email</label>
-                                    <input type="email" id="email" required class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:border-indigo-650 dark:focus:border-indigo-500 focus:outline-none transition-colors shadow-sm dark:shadow-none">
-                                </div>
-                            </div>
-                            <div class="space-y-2">
-                                <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Subject</label>
-                                <input type="text" id="subject" required class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:border-indigo-650 dark:focus:border-indigo-500 focus:outline-none transition-colors shadow-sm dark:shadow-none">
-                            </div>
-                            <div class="space-y-2">
-                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Message</label>
-                                <textarea id="message" rows="5" required class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:border-indigo-650 dark:focus:border-indigo-500 focus:outline-none transition-colors shadow-sm dark:shadow-none"></textarea>
-                            </div>
-                            <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition-all shadow-lg shadow-indigo-600/10 hover:shadow-indigo-600/20 border border-indigo-600/25">
-                                <i class="fa-regular fa-paper-plane mr-2 text-sm"></i>
-                                <span>Send Message</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-900 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md relative z-10 py-12 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <span class="text-sm font-medium text-slate-500">
-                &copy; 2026 Md Sami Islam. All rights reserved.
-            </span>
-
-            <!-- Social Media Handles -->
-            <div class="flex items-center space-x-6">
-                <!-- Professional Facebook Link -->
-                <a href="https://www.facebook.com/sami12i2" target="_blank" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:scale-110 active:scale-95 hover:border-indigo-500/30 transition-all flex items-center justify-center text-lg shadow-sm" title="Facebook">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
-                <!-- GitHub -->
-                <a href="https://github.com/Sami12901" target="_blank" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:scale-110 active:scale-95 hover:border-indigo-500/30 transition-all flex items-center justify-center text-lg shadow-sm" title="GitHub">
-                    <i class="fa-brands fa-github"></i>
-                </a>
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:scale-110 active:scale-95 hover:border-indigo-500/30 transition-all flex items-center justify-center text-lg shadow-sm" title="LinkedIn">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-                <!-- YouTube -->
-                <a href="https://youtube.com" target="_blank" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:scale-110 active:scale-95 hover:border-indigo-500/30 transition-all flex items-center justify-center text-lg shadow-sm" title="YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-            </div>
+          <!-- Gliding Pill Filter Controls (Filters Featured + Full Archive Together) -->
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <div class="filter-indicator" id="filter-indicator" aria-hidden="true"></div>
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">
+              All <span class="filter-count" data-count="all">13</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="rust">
+              Rust &amp; Desktop <span class="filter-count" data-count="rust">6</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">
+              Web &amp; Ext <span class="filter-count" data-count="web">4</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="android">
+              Android <span class="filter-count" data-count="android">6</span>
+            </button>
+          </div>
         </div>
-    </footer>
 
-    <!-- Custom Separated Script Link -->
-    <script src="assets/js/script.js"></script>
+        <div class="featured-grid" id="featured-grid">
+
+          <!-- 1. Local Flow (Hero Feature — Official Site + Latest Release + GitHub) -->
+          <article class="surface-card project-card is-hero-feature reveal spotlight-card" data-categories="rust desktop android">
+            <div class="project-media">
+              <span class="project-media-badge is-live">Official Site Live</span>
+              <img src="assets/img/projects/local-flow.jpg" alt="Local Flow — 100% Rust offline voice dictation capsule visualization" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">Local Flow</h3>
+                  <span class="project-version">v0.3.0</span>
+                </div>
+                <p class="project-desc">
+                  Open-source, 100% local-first voice-to-text dictation and meeting notetaker built in Rust for Windows, Linux (X11/Wayland), and Android. Features a 60fps floating Flow Bar, offline Whisper &amp; llama-server AI, Live Translate (বাংলা&nbsp;&harr;&nbsp;English), Bangla Proofreader, and hybrid RAG knowledge search.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Rust</span>
+                  <span class="project-tag">Tauri v2</span>
+                  <span class="project-tag">Leptos WASM</span>
+                  <span class="project-tag">Whisper AI</span>
+                  <span class="project-tag">SQLite FTS5</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://sami12901.github.io/local-flow/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Official Website</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/local-flow" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Diba: Porn Blocker -->
+          <article class="surface-card project-card reveal reveal-delay-1 spotlight-card" data-categories="android rust">
+            <div class="project-media">
+              <span class="project-media-badge is-live">Android + Rust</span>
+              <img src="assets/img/projects/diba-blocker.jpg" alt="Diba Porn Blocker — sculpted obsidian shield visual" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">Diba: Porn Blocker</h3>
+                  <span class="project-version">v1.0.0</span>
+                </div>
+                <p class="project-desc">
+                  Fast, private, and tamper-resistant adult content blocker for Android (8.0+) powered by a high-performance 100% Rust core engine. Open-source under GPLv3 with zero cloud tracking.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Rust Core</span>
+                  <span class="project-tag">Android 8.0+</span>
+                  <span class="project-tag">Privacy</span>
+                  <span class="project-tag">GPLv3</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Sami12901/diba-porn-blocker/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Release v1.0.0</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/diba-porn-blocker" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. ALL-IN-ONE-v1 -->
+          <article class="surface-card project-card reveal spotlight-card" data-categories="web">
+            <div class="project-media">
+              <span class="project-media-badge is-live">504 Tools Live</span>
+              <img src="assets/img/projects/all-in-one.jpg" alt="ALL-IN-ONE-v1 — dark glass utility prism array" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">ALL-IN-ONE-v1</h3>
+                  <span class="project-version">PWA v77</span>
+                </div>
+                <p class="project-desc">
+                  504 active, 100% client-side utilities across 19 categories &mdash; PDF Suite (48 tools), spreadsheet engine, SEO, image, audio/video &amp; dev tools. Zero uploads, offline-ready PWA.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">JavaScript</span>
+                  <span class="project-tag">Web APIs</span>
+                  <span class="project-tag">Offline PWA</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://sami12901.github.io/ALL-IN-ONE-v1/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Launch Suite</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/ALL-IN-ONE-v1" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. VaultKey -->
+          <article class="surface-card project-card reveal reveal-delay-1 spotlight-card" data-categories="android desktop web">
+            <div class="project-media">
+              <span class="project-media-badge">Zero-Knowledge</span>
+              <img src="assets/img/projects/vaultkey.jpg" alt="VaultKey — brushed titanium cryptographic vault render" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">VaultKey</h3>
+                  <span class="project-version">v1.3.2</span>
+                </div>
+                <p class="project-desc">
+                  Offline-first password manager &amp; 2FA authenticator spanning Android (StrongBox biometrics), Windows Desktop (Electron + React), and Chromium MV3 Extension. Argon2id + AES-256-GCM + SQLCipher.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">TypeScript</span>
+                  <span class="project-tag">Kotlin</span>
+                  <span class="project-tag">AES-256-GCM</span>
+                  <span class="project-tag">SQLCipher</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Sami12901/vaultkey/releases/tag/v1.3.2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Release v1.3.2</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/vaultkey" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Rust EXEL -->
+          <article class="surface-card project-card reveal reveal-delay-2 spotlight-card" data-categories="rust desktop">
+            <div class="project-media">
+              <span class="project-media-badge">295 Tests Passing</span>
+              <img src="assets/img/projects/rust-excel.jpg" alt="Rust EXEL — isometric anodized aluminum spreadsheet grid" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">Rust EXEL</h3>
+                  <span class="project-version">v0.1.0</span>
+                </div>
+                <p class="project-desc">
+                  Native cross-platform spreadsheet application and formula calculation engine built in pure Rust with egui &amp; GPU-accelerated wgpu rendering. Excel XLSX compatible across Windows, Linux &amp; macOS.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Rust 1.85+</span>
+                  <span class="project-tag">egui / wgpu</span>
+                  <span class="project-tag">XLSX</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Sami12901/RustEXCEL/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Release v0.1.0</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/RustEXCEL" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. CutPro -->
+          <article class="surface-card project-card reveal spotlight-card" data-categories="android">
+            <div class="project-media">
+              <span class="project-media-badge">934 Tests Passing</span>
+              <img src="assets/img/projects/cutpro.jpg" alt="CutPro — smoked glass multitrack video timeline render" width="1280" height="720" loading="eager">
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">CutPro</h3>
+                  <span class="project-version">v2.0.2</span>
+                </div>
+                <p class="project-desc">
+                  Offline-first native Android video editing &amp; motion graphics studio built with Kotlin, Jetpack Compose, and Media3 Transformer. Multitrack timeline, audio DSP mixing, and AI-assisted smart tools.
+                </p>
+                <div class="project-tags">
+                  <span class="project-tag">Kotlin</span>
+                  <span class="project-tag">Jetpack Compose</span>
+                  <span class="project-tag">Media3</span>
+                </div>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/Sami12901/Cutpro-edit-ai/releases/tag/v2.0.2" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <span>Release v2.0.2</span>
+                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a href="https://github.com/Sami12901/Cutpro-edit-ai" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 // COMPLETE OPEN-SOURCE ARCHIVE
+         ================================================================ -->
+    <section id="archive" class="section-block">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">03 / More Open-Source Work</div>
+            <h2 class="section-title">Project <span class="serif-italic">archive.</span></h2>
+          </div>
+          <p class="section-sub">
+            Additional desktop utilities, browser extensions, and offline Android apps &mdash; all publicly available on GitHub and filtered live with the tabs above.
+          </p>
+        </div>
+
+        <div class="archive-list reveal" id="archive-list">
+
+          <div class="archive-row" data-categories="rust desktop">
+            <span class="archive-idx">01</span>
+            <a href="https://github.com/Sami12901/rus-master-pdf" target="_blank" rel="noopener noreferrer" class="archive-name">RUS MASTER PDF</a>
+            <p class="archive-desc">Windows document scanner &amp; Acrobat PDF studio combining optical capture with offline editing (91/91 tests passing).</p>
+            <div class="archive-meta">
+              <span class="project-tag">Rust</span>
+              <span class="project-tag">Tauri v2</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/rus-master-pdf/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">v1.1.0</a>
+              <a href="https://github.com/Sami12901/rus-master-pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="rust desktop">
+            <span class="archive-idx">02</span>
+            <a href="https://github.com/Sami12901/RustPDF" target="_blank" rel="noopener noreferrer" class="archive-name">RustPDF</a>
+            <p class="archive-desc">Memory-safe, pure-Rust desktop PDF workbench to read, combine, split, search, annotate, and visually edit PDFs offline.</p>
+            <div class="archive-meta">
+              <span class="project-tag">Rust 1.95+</span>
+              <span class="project-tag">Desktop</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/RustPDF/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">v0.4.0</a>
+              <a href="https://github.com/Sami12901/RustPDF" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="android">
+            <span class="archive-idx">03</span>
+            <a href="https://github.com/Sami12901/SalahMate" target="_blank" rel="noopener noreferrer" class="archive-name">SalahMate (সালাহমেট)</a>
+            <p class="archive-desc">Offline-first Islamic companion for Android: accurate prayer times, Adhan alerts, 114-Surah Quran reader, Qibla compass &amp; Zakat calculator.</p>
+            <div class="archive-meta">
+              <span class="project-tag">Kotlin 2.2</span>
+              <span class="project-tag">Compose</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/SalahMate/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">v1.0.0</a>
+              <a href="https://github.com/Sami12901/SalahMate" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="web">
+            <span class="archive-idx">04</span>
+            <a href="https://sami12901.github.io/video-splitter-pro/" target="_blank" rel="noopener noreferrer" class="archive-name">Video Splitter Pro</a>
+            <p class="archive-desc">100% browser-side video splitter &amp; frame extractor powered by ffmpeg.wasm stream-copying, React 19 &amp; Framer Motion.</p>
+            <div class="archive-meta">
+              <span class="project-tag">React 19</span>
+              <span class="project-tag">ffmpeg.wasm</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://sami12901.github.io/video-splitter-pro/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live</a>
+              <a href="https://github.com/Sami12901/video-splitter-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="web">
+            <span class="archive-idx">05</span>
+            <a href="https://github.com/Sami12901/braveshield-youtube-adblocker" target="_blank" rel="noopener noreferrer" class="archive-name">BraveShield AdBlocker</a>
+            <p class="archive-desc">Manifest V3 Chromium extension replicating Brave-style native scriptlet JSON pruning and DeclarativeNetRequest filtering.</p>
+            <div class="archive-meta">
+              <span class="project-tag">Manifest V3</span>
+              <span class="project-tag">JavaScript</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/braveshield-youtube-adblocker" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="android">
+            <span class="archive-idx">06</span>
+            <a href="https://github.com/Sami12901/todo-list-offline" target="_blank" rel="noopener noreferrer" class="archive-name">TODO LIST Offline</a>
+            <p class="archive-desc">Clean-room 100% offline Android task &amp; schedule planner using Material 3 and Room SQLite in a tiny 1.17 MB APK.</p>
+            <div class="archive-meta">
+              <span class="project-tag">Kotlin</span>
+              <span class="project-tag">1.17 MB APK</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/todo-list-offline/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">v1.0.0</a>
+              <a href="https://github.com/Sami12901/todo-list-offline" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+          <div class="archive-row" data-categories="desktop">
+            <span class="archive-idx">07</span>
+            <a href="https://github.com/Sami12901/cloude-drive" target="_blank" rel="noopener noreferrer" class="archive-name">CloudSSD</a>
+            <p class="archive-desc">Mounts Google Drive or OneDrive as a real Windows drive letter (Z:\) using rclone &amp; WinFsp (Electron + React + TypeScript, 120 tests).</p>
+            <div class="archive-meta">
+              <span class="project-tag">TypeScript</span>
+              <span class="project-tag">Electron</span>
+            </div>
+            <div class="archive-links">
+              <a href="https://github.com/Sami12901/cloude-drive" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Repo</a>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="archive-empty" id="archive-empty" hidden>No additional archive items match this category &mdash; see the featured projects above.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 // CORE TECH STACK & STRENGTHS
+         ================================================================ -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">04 / Technical Stack</div>
+            <h2 class="section-title">Tools I <span class="serif-italic">master.</span></h2>
+          </div>
+          <p class="section-sub">
+            Grounded in the actual languages, frameworks, and runtimes powering my shipped desktop, mobile, and browser software.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="surface-card skill-card reveal spotlight-card">
+            <div class="skill-card-head">
+              <h3>Systems &amp; Desktop</h3>
+              <span>01</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-label"><span>Rust</span><b>90%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Tauri v2</span><b>88%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.88"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>egui / wgpu</span><b>80%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.80"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Electron</span><b>82%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.82"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card skill-card reveal reveal-delay-1 spotlight-card">
+            <div class="skill-card-head">
+              <h3>Web &amp; Frontend</h3>
+              <span>02</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-label"><span>HTML5 / Modern CSS</span><b>95%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.95"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>JavaScript / TypeScript</span><b>90%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>React &amp; Vite</span><b>88%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.88"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Leptos / WebAssembly</span><b>78%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.78"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card skill-card reveal reveal-delay-2 spotlight-card">
+            <div class="skill-card-head">
+              <h3>Android &amp; Local AI</h3>
+              <span>03</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-label"><span>Kotlin &amp; Compose</span><b>90%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Room / SQLCipher</span><b>86%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.86"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Whisper &amp; llama.cpp</span><b>82%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.82"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Node.js &amp; REST APIs</span><b>84%</b></div>
+                <div class="skill-track"><div class="skill-fill" style="--level:0.84"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card skill-card reveal reveal-delay-3 spotlight-card">
+            <div class="skill-card-head">
+              <h3>Engineering Focus</h3>
+              <span>04</span>
+            </div>
+            <ul class="strength-list">
+              <li>Privacy-first, zero-telemetry product architecture</li>
+              <li>Automated testing &amp; cross-platform CI/CD releases</li>
+              <li>Systems architecture &amp; modular tooling</li>
+              <li>Rapid learning &amp; disciplined execution</li>
+              <li>Smooth 60fps UI craft &amp; motion sensibility</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 // CONTACT
+         ================================================================ -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">05 / Contact</div>
+            <h2 class="section-title">Let&rsquo;s build <span class="serif-italic">together.</span></h2>
+          </div>
+          <p class="section-sub">
+            Have an ambitious product idea, engineering role, or collaboration in mind? Send a message directly and I&rsquo;ll respond promptly.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="surface-card contact-tile reveal spotlight-card">
+              <div>
+                <small>Direct Email</small>
+                <a href="#" class="sec-email contact-value">Loading email...</a>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-email-btn" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <div class="surface-card contact-tile reveal reveal-delay-1 spotlight-card">
+              <div>
+                <small>Base Location</small>
+                <span class="contact-value">Chittagong, Bangladesh</span>
+              </div>
+              <span class="chip chip-accent">GMT+6</span>
+            </div>
+
+            <div class="surface-card contact-tile reveal reveal-delay-2 spotlight-card">
+              <div>
+                <small>Open-Source &amp; Social</small>
+                <span class="contact-value">github.com/Sami12901</span>
+              </div>
+              <a href="https://github.com/Sami12901" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Follow
+              </a>
+            </div>
+          </div>
+
+          <div class="surface-card contact-form-card reveal reveal-delay-1 spotlight-card">
+            <form class="contact-form" id="contact-form" action="https://formsubmit.co/mdsamiislam2006@gmail.com" method="POST">
+              <div class="form-row">
+                <div class="field">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Md Rahman" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" name="email" placeholder="you@example.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="field">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="_subject" placeholder="Project inquiry or collaboration" required>
+              </div>
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me about your project, timeline, or question..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+                <span id="submit-label">Send Message</span>
+                <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Clean Footer (Only Verified Profiles: GitHub, Facebook, Email) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Md Sami Islam &middot; Crafted with zero trackers.</span>
+
+      <div class="footer-socials" aria-label="Social links">
+        <a href="https://github.com/Sami12901" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.facebook.com/sami12i2" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" aria-label="Facebook profile" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8.5h2.9l.43-3.3H13.5V8.1c0-.96.27-1.61 1.64-1.61H17V3.54A24.8 24.8 0 0 0 14.37 3.4c-2.6 0-4.38 1.59-4.38 4.5v2.3H7v3.3h2.99V22h3.51z"/>
+          </svg>
+        </a>
+
+        <a href="#" class="icon-btn magnetic sec-email-link" aria-label="Send email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m2 7 10 6.5L22 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Stack Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Optional Lightweight Smooth Scroll (Graceful Fallback Built-In) -->
+  <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="assets/js/script.js"></script>
 </body>
 </html>
